@@ -1,13 +1,12 @@
 import streamlit as st
 import json
 import os
-import sys
-
+import sys, os
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 from job_core.pipeline import process_offer
 
 st.title("Analyseur d'offres d'emploi")
 offer_text = st.text_area("Colle ton offre ici :", height=300)
-
 
 if st.button("Analyser"):
     if offer_text.strip() == "":
