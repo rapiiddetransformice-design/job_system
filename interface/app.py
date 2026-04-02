@@ -1,52 +1,89 @@
 import streamlit as st
 import json
 import os
+import sys
+
+# 🔥 permet à Streamlit de trouver les modules
+sys.path.append(os.path.abspath("."))
 
 from job_core.pipeline import process_offer
 
-st.title("Analyseur d'offres d'emploi")
+# 🎯 UI
+st.set_page_config(page_title="Analyseur d'offres", layout="centered")
 
+st.title("🔍 Analyseur d'offres d'emploi")
+
+# 📥 Input
 offer_text = st.text_area("Colle ton offre ici :", height=300)
 
+# 🚀 Analyse
 if st.button("Analyser"):
     if offer_text.strip() == "":
         st.warning("Veuillez coller une offre.")
     else:
-        result = process_offer(offer_text)
+        try:
+            result = process_offer(offer_text)
 
-        st.subheader("Résumé")
-        st.write(result["analysis"]["summary"])
+            # 🧠 Résumé
+            st.subheader("📌 Résumé")
+            st.write(result["analysis"].get("summary", ""))
 
-        st.subheader("Score de compatibilité")
-        st.write(f"{result['analysis']['match_score']} / 100")
-        st.write(result["analysis"]["match_reason"])
+            # 🎯 Score
+            st.subheader("🎯 Score de compatibilité")
+            score = result["analysis"].get("match_score", 0)
+            st.write(f"{score} / 100")
+            st.write(result["analysis"].get("match_reason", ""))
 
-        if result["analysis"]["match_score"] < 50:
-            st.warning("⚠️ Offre peu pertinente")
+            if score < 50:
+                st.warning("⚠️ Offre peu pertinente")
 
-        st.subheader("Hard skills")
-        st.write(result["analysis"]["skills"])
+            # 🧪 Hard skills
+            st.subheader("🧪 Hard skills")
+            st.write(result["analysis"].get("skills", []))
 
-        st.subheader("Soft skills")
-        st.write(result["analysis"]["soft_skills"])
+            # 🧠 Soft skills
+            st.subheader("🧠 Soft skills")
+            st.write(result["analysis"].get("soft_skills", []))
 
-        st.subheader("Mode de candidature")
-        st.write(result["analysis"]["application_mode"])
+            # 📬 Mode candidature
+            st.subheader("📬 Mode de candidature")
+            st.write(result["analysis"].get("application_mode", ""))
 
-        st.subheader("📄 Aperçu lettre")
-        st.write(result["letter_json"])
+            # 📄 Lettre (aperçu)
+            st.subheader("📄 Aperçu lettre")
+            if "letter" in result:
+                st.write(result["letter"])
+            elif "letter_json" in result:
+                st.write(result["letter_json"])
+            else:
+                st.info("Lettre non disponible")
 
-        st.subheader("Email de candidature")
-        st.text_area("Email", result["email"], height=200)
+            # 📧 Email
+            st.subheader("📧 Email de candidature")
+            if "email" in result:
+                st.text_area("Email", result["email"], height=200)
+            else:
+                st.info("Email non disponible")
 
-        st.subheader("Dossier créé")
-        st.write(result["folder"])
+            # 📁 Dossier
+            st.subheader("📁 Dossier créé")
+            st.write(result.get("folder", "Non disponible"))
 
+        except Exception as e:
+            st.error("❌ Erreur lors de l'analyse")
+            st.text(str(e))
+
+
+# 📂 Historique
 if st.button("Voir candidatures"):
-    if os.path.exists("data/applications.json"):
-        with open("data/applications.json", "r") as f:
-            data = json.load(f)
-        st.write(data)
-    else:
-        st.warning("Aucune candidature enregistrée.")
+    try:
+        if os.path.exists("data/applications.json"):
+            with open("data/applications.json", "r") as f:
+                data = json.load(f)
+            st.write(data)
+        else:
+            st.warning("Aucune candidature enregistrée.")
+    except Exception as e:
+        st.error("Erreur lecture fichier")
+        st.text(str(e))
     
