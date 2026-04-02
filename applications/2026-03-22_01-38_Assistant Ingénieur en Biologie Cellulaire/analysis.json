@@ -1,0 +1,23 @@
+{
+    "summary": "Nantes Université recrute un(e) Assistant(e) Ingénieur(e) en expérimentation et instrumentation biologique pour contribuer à un projet de recherche sur la protéase FAM111B, impliquant des techniques avancées de proximity labelling, édition génomique et analyse protéomique sur des modèles cellulaires dérivés de patients.",
+    "skills": [
+        "culture cellulaire",
+        "proximity labelling (APEX, BioID, TurboID, SRET)",
+        "édition du génome (CRISPR)",
+        "préparation d’échantillons pour spectrométrie de masse",
+        "suivi des lignées cellulaires",
+        "biologie moléculaire",
+        "biotechnologies"
+    ],
+    "soft_skills": [
+        "rigueur",
+        "sens de l’organisation",
+        "travail en équipe",
+        "coordination avec plateformes partenaires",
+        "respect de la qualité, reproductibilité et traçabilité"
+    ],
+    "application_mode": "platform",
+    "email": null,
+    "match_score": 85,
+    "match_reason": "Le candidat possède une formation en biologie/biotechnologies avec expérience en culture cellulaire, ce qui correspond aux exigences. La connaissance en CRISPR, proximity labelling et protéomique est un atout majeur. Le profil doit démontrer rigueur et capacité à travailler en coordination, ce qui est cohérent avec les soft skills demandés."
+}
